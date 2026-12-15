@@ -3,13 +3,15 @@
 #   1. checks the saved settings (HCTL_BASE_URL, HCTL_TOKEN, PEPPER_SSH_PASSWORD)
 #   2. turns on the "Pepper" Windows hotspot
 #   3. waits until Pepper shows up on the hotspot network (its IP may change)
-#   4. starts the Q&A game; close the window or press Ctrl+C to stop it
+#   4. starts the Q&A game in English; close the window or press Ctrl+C to stop
+#
+# English is the default; for German run:  .\start_pepper_qa.ps1 -Lang de
 #
 # No secrets live in this file: they are read from your Windows user
 # environment variables (set them once with setx, see README.md).
 
 param(
-    [ValidateSet('en', 'de')] [string]$Lang = '',
+    [ValidateSet('en', 'de')] [string]$Lang = 'en',
     [int]$WaitSeconds = 300
 )
 
@@ -36,11 +38,6 @@ if (-not $lib) { throw "pynaoqi SDK not found under $root\sdk (see README.md)." 
 $env:PYTHONPATH = $lib
 $env:PATH = "$lib;$env:PATH"
 $env:PYTHONUNBUFFERED = '1'
-
-if (-not $Lang) {
-    $answer = Read-Host 'Language: [1] English  [2] Deutsch  (Enter = English)'
-    $Lang = if ($answer -eq '2') { 'de' } else { 'en' }
-}
 
 Write-Host '1/3  Turning on the "Pepper" hotspot ...' -ForegroundColor Cyan
 & powershell -NoProfile -ExecutionPolicy Bypass -File "$root\start_pepper_hotspot.ps1"

@@ -81,8 +81,9 @@ shown below.
 
 Once the setup above is done, double-click **`Start Pepper QA.bat`**. It turns
 on the `Pepper` hotspot, waits until Pepper joins (switch the robot on; its IP
-is found automatically), asks for the language and starts the Q&A game.
-Close the window or press Ctrl+C to stop.
+is found automatically) and starts the Q&A game in English.
+Close the window or press Ctrl+C to stop. For German, run
+`.\start_pepper_qa.ps1 -Lang de`.
 
 ## Running the games
 
